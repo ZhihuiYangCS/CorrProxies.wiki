@@ -23,20 +23,37 @@ _Note: Due to [Twitter, Inc.'s restriction](https://developer.twitter.com/en/dev
 > <pre><code>{"id": 5002, "text": "HandstandWalking/v_HandstandWalking_g02_c01.avi"}</code></pre>
 
 # Queries
-## 1. Ten queries on the Twitter dataset. 
-### To study the behavior of CORE with different numbers of predicates, we randomly select five queries with two strong correlated predicates and five queries with three strong correlated predicates.
-Id|Queries
-:-------------------------:|:-------------------------
-q<sub>1</sub>| SentimentStanfordNLP ('negative', 'neutral')&rarr; POSTaggerSpacyLG ('VBD', 'WRB', 'IN')
-q<sub>2</sub>| SentimentStanfordNLP ('negative', 'neutral')&rarr; POSTaggerSpacyLG ('PRP')
-q<sub>3</sub>| SentimentStanfordNLP ('neutral', 'positive')&rarr; POSTaggerSpacyLG ('NNPS', 'VB', 'VBZ', 'WRB')
-q<sub>4</sub>| SentimentStanfordNLP ('neutral', 'positive')&rarr; POSTaggerSpacySM ('VBD', 'WRB', 'PRP')
-q<sub>5</sub>| SentimentStanfordNLP ('neutral', 'positive')&rarr; POSTaggerSpacySM ('PRP')
-q<sub>6</sub>| SentimentStanfordNLP ('neutral', 'positive')&rarr; POSTaggerStanfordNLP ('NNPS', 'VBP', 'WRB', '.')&rarr; POSTaggerSpacyLG ('NNPS', 'VBD', 'VBN', 'WRB', 'DT')
-q<sub>7</sub>| SentimentStanfordNLP ('positive')&rarr; POSTaggerStanfordNLP ('NNPS', 'VB', 'VBD', 'VBN')&rarr; POSTaggerSpacyLG ('NNPS', 'VB', 'VBZ', 'WRB')
-q<sub>8</sub>| SentimentStanfordNLP ('neutral', 'positive')&rarr; POSTaggerStanfordNLP ('NNPS', 'VB', 'VBD', 'VBN')&rarr; POSTaggerSpacyLG ('NNPS', 'VBD', 'VBN', 'WRB', 'DT')
-q<sub>9</sub>| SentimentStanfordNLP ('neutral', 'positive')&rarr; POSTaggerStanfordNLP ('NNPS', 'VB', 'VBD', 'VBN')&rarr; POSTaggerSpacyLG ('NNPS', 'VB', 'VBZ', 'WRB')
-q<sub>10</sub>| SentimentStanfordNLP ('neutral')&rarr; POSTaggerStanfordNLP ('VBP', 'VBZ', 'WRB')&rarr; POSTaggerSpacyLG ('NNPS', 'VBD', 'VBN', 'WRB', 'DT')
+## 1. Queries on the Twitter dataset.
+### 1.1 Ten `strongly correlated` queries on the Twitter dataset. 
+> To study the behavior of CORE with different numbers of predicates, we randomly select five queries with two strong correlated predicates and five queries with three strong correlated predicates.
+
+Id|Queries|Correlation
+:-------------------------:|:-------------------------|:-------------------------:
+q<sub>1</sub>| SentimentStanfordNLP ('negative', 'neutral')&rarr; POSTaggerSpacyLG ('VBD', 'WRB', 'IN')|0.55
+q<sub>2</sub>| SentimentStanfordNLP ('negative', 'neutral')&rarr; POSTaggerSpacyLG ('PRP')|0.41
+q<sub>3</sub>| SentimentStanfordNLP ('neutral', 'positive')&rarr; POSTaggerSpacyLG ('NNPS', 'VB', 'VBZ', 'WRB')|0.55
+q<sub>4</sub>| SentimentStanfordNLP ('neutral', 'positive')&rarr; POSTaggerSpacySM ('VBD', 'WRB', 'PRP')|0.42
+q<sub>5</sub>| SentimentStanfordNLP ('neutral', 'positive')&rarr; POSTaggerSpacySM ('PRP')|0.41
+q<sub>6</sub>| SentimentStanfordNLP ('neutral', 'positive')&rarr; POSTaggerStanfordNLP ('NNPS', 'VBP', 'WRB', '.')&rarr; POSTaggerSpacyLG ('NNPS', 'VBD', 'VBN', 'WRB', 'DT')|1.00
+q<sub>7</sub>| SentimentStanfordNLP ('positive')&rarr; POSTaggerStanfordNLP ('NNPS', 'VB', 'VBD', 'VBN')&rarr; POSTaggerSpacyLG ('NNPS', 'VB', 'VBZ', 'WRB')|0.80
+q<sub>8</sub>| SentimentStanfordNLP ('neutral', 'positive')&rarr; POSTaggerStanfordNLP ('NNPS', 'VB', 'VBD', 'VBN')&rarr; POSTaggerSpacyLG ('NNPS', 'VBD', 'VBN', 'WRB', 'DT')|0.96
+q<sub>9</sub>| SentimentStanfordNLP ('neutral', 'positive')&rarr; POSTaggerStanfordNLP ('NNPS', 'VB', 'VBD', 'VBN')&rarr; POSTaggerSpacyLG ('NNPS', 'VB', 'VBZ', 'WRB')|0.80
+q<sub>10</sub>| SentimentStanfordNLP ('neutral')&rarr; POSTaggerStanfordNLP ('VBP', 'VBZ', 'WRB')&rarr; POSTaggerSpacyLG ('NNPS', 'VBD', 'VBN', 'WRB', 'DT')|0.93
+
+### 1.2 Ten `_weakly correlated_` queries on the Twitter dataset. 
+
+Id|Queries|Correlation
+:-------------------------:|:-------------------------|:-------------------------:
+q<sub>1</sub><sup>'</sup>| SentimentStanfordNLP ('negative')&rarr; EntityStanfordNLP ('HANDLE', 'NUMBER', 'STATE_OR_PROVINCE', 'ORGANIZATION', 'PERSON')|0.15
+q<sub>2</sub><sup>'</sup>| EntityStanfordNLP ('HANDLE', 'NUMBER', 'STATE_OR_PROVINCE', 'ORGANIZATION', 'PERSON')&rarr; SentimentStanfordNLP ('negative')|0.15
+q<sub>3</sub><sup>'</sup>| SentimentStanfordNLP ('negative')&rarr; EntityStanfordNLP ('HANDLE', 'PERSON', 'DATE', 'NUMBER')|0.15
+q<sub>4</sub><sup>'</sup>| EntityStanfordNLP ('HANDLE', 'PERSON', 'DATE', 'NUMBER')&rarr; SentimentStanfordNLP ('negative')|0.15
+q<sub>5</sub><sup>'</sup>| SentimentStanfordNLP ('negative')&rarr; EntityStanfordNLP ('HANDLE', 'NUMBER', 'STATE_OR_PROVINCE', 'ORGANIZATION')|0.16
+q<sub>6</sub><sup>'</sup>| EntityStanfordNLP ('HANDLE', 'NUMBER', 'STATE_OR_PROVINCE', 'ORGANIZATION')&rarr; SentimentStanfordNLP ('negative')|0.16
+q<sub>7</sub><sup>'</sup>| SentimentStanfordNLP ('neutral')&rarr; EntityStanfordNLP ('HANDLE', 'NUMBER', 'STATE_OR_PROVINCE', 'ORGANIZATION')|0.16
+q<sub>8</sub><sup>'</sup>| EntityStanfordNLP ('HANDLE', 'NUMBER', 'STATE_OR_PROVINCE', 'ORGANIZATION')&rarr; SentimentStanfordNLP ('neutral')|0.16
+q<sub>9</sub><sup>'</sup>| SentimentStanfordNLP ('positive')&rarr; EntityStanfordNLP ('HANDLE', 'NUMBER', 'STATE_OR_PROVINCE', 'ORGANIZATION')|0.16
+q<sub>10</sub><sup>'</sup>| EntityStanfordNLP ('HANDLE', 'NUMBER', 'STATE_OR_PROVINCE', 'ORGANIZATION')&rarr; SentimentStanfordNLP ('positive')|0.16
 
 ## 2. Ten queries on the COCO dataset. 
 ### To study the behavior of CORE with different orders of predicates, we randomly select four pairs of queries. Each pair of queries contains two queries with different orders, such as q<sub>2</sub> and q<sub>3</sub>.
