@@ -23,8 +23,7 @@ _Note: Due to [Twitter, Inc.'s restriction](https://developer.twitter.com/en/dev
 > <pre><code>{"id": 5002, "text": "HandstandWalking/v_HandstandWalking_g02_c01.avi"}</code></pre>
 
 # Queries
-## 1. Queries on the Twitter dataset.
-### 1.1 Ten `strongly correlated` queries on the Twitter dataset. 
+## 1. Ten queries on the Twitter dataset. 
 > To study the behavior of CORE with different numbers of predicates, we randomly select five queries with two strong correlated predicates and five queries with three strong correlated predicates.
 
 Id|Queries|Correlation
@@ -40,23 +39,9 @@ q<sub>8</sub>| SentimentStanfordNLP ('neutral', 'positive')&rarr; POSTaggerStanf
 q<sub>9</sub>| SentimentStanfordNLP ('neutral', 'positive')&rarr; POSTaggerStanfordNLP ('NNPS', 'VB', 'VBD', 'VBN')&rarr; POSTaggerSpacyLG ('NNPS', 'VB', 'VBZ', 'WRB')|0.80
 q<sub>10</sub>| SentimentStanfordNLP ('neutral')&rarr; POSTaggerStanfordNLP ('VBP', 'VBZ', 'WRB')&rarr; POSTaggerSpacyLG ('NNPS', 'VBD', 'VBN', 'WRB', 'DT')|0.93
 
-### 1.2 Ten `_weakly correlated_` queries on the Twitter dataset. 
-
-Id|Queries|Correlation
-:-------------------------:|:-------------------------|:-------------------------:
-q<sub>1</sub><sup>'</sup>| SentimentStanfordNLP ('negative')&rarr; EntityStanfordNLP ('HANDLE', 'NUMBER', 'STATE_OR_PROVINCE', 'ORGANIZATION', 'PERSON')|0.15
-q<sub>2</sub><sup>'</sup>| EntityStanfordNLP ('HANDLE', 'NUMBER', 'STATE_OR_PROVINCE', 'ORGANIZATION', 'PERSON')&rarr; SentimentStanfordNLP ('negative')|0.15
-q<sub>3</sub><sup>'</sup>| SentimentStanfordNLP ('negative')&rarr; EntityStanfordNLP ('HANDLE', 'PERSON', 'DATE', 'NUMBER')|0.15
-q<sub>4</sub><sup>'</sup>| EntityStanfordNLP ('HANDLE', 'PERSON', 'DATE', 'NUMBER')&rarr; SentimentStanfordNLP ('negative')|0.15
-q<sub>5</sub><sup>'</sup>| SentimentStanfordNLP ('negative')&rarr; EntityStanfordNLP ('HANDLE', 'NUMBER', 'STATE_OR_PROVINCE', 'ORGANIZATION')|0.16
-q<sub>6</sub><sup>'</sup>| EntityStanfordNLP ('HANDLE', 'NUMBER', 'STATE_OR_PROVINCE', 'ORGANIZATION')&rarr; SentimentStanfordNLP ('negative')|0.16
-q<sub>7</sub><sup>'</sup>| SentimentStanfordNLP ('neutral')&rarr; EntityStanfordNLP ('HANDLE', 'NUMBER', 'STATE_OR_PROVINCE', 'ORGANIZATION')|0.16
-q<sub>8</sub><sup>'</sup>| EntityStanfordNLP ('HANDLE', 'NUMBER', 'STATE_OR_PROVINCE', 'ORGANIZATION')&rarr; SentimentStanfordNLP ('neutral')|0.16
-q<sub>9</sub><sup>'</sup>| SentimentStanfordNLP ('positive')&rarr; EntityStanfordNLP ('HANDLE', 'NUMBER', 'STATE_OR_PROVINCE', 'ORGANIZATION')|0.16
-q<sub>10</sub><sup>'</sup>| EntityStanfordNLP ('HANDLE', 'NUMBER', 'STATE_OR_PROVINCE', 'ORGANIZATION')&rarr; SentimentStanfordNLP ('positive')|0.16
-
 ## 2. Ten queries on the COCO dataset. 
-### To study the behavior of CORE with different orders of predicates, we randomly select four pairs of queries. Each pair of queries contains two queries with different orders, such as q<sub>2</sub> and q<sub>3</sub>.
+> To study the behavior of CORE with different orders of predicates, we randomly select four pairs of queries. Each pair of queries contains two queries with different orders, such as q<sub>2</sub> and q<sub>3</sub>.
+
 Id|Queries
 :-------------------------:|:-------------------------
 q<sub>1</sub>| ObjectDetection ('car', 'chair', 'dining table', 'bench', 'bed', 'bird', 'vase')&rarr; ObjectDetection ('person')
@@ -71,7 +56,8 @@ q<sub>9</sub>| ObjectDetection ('car', 'chair', 'bottle', 'bowl', 'handbag', 'bo
 q<sub>10</sub>| ObjectDetection ('person')&rarr; ObjectDetection ('car', 'chair', 'dining table', 'book', 'surfboard', 'bird', 'vase')
 
 ## 3. Ten queries on the UCF101 dataset. 
-### For the UCF101dataset, we randomly select ten queries with strong correlations.
+> For the UCF101dataset, we randomly select ten queries with strong correlations.
+
 Id|Queries
 :-------------------------:|:-------------------------
 q<sub>1</sub>| ActivityRecognition ('Archery', 'BalanceBeam', 'Basketball', 'BandMarching', 'BasketballDunk', 'Biking', 'BreastStroke', 'BenchPress', 'BoxingPunchingBag', 'BlowDryHair', 'Bowling', 'BabyCrawling', 'ApplyLipstick')&rarr; ObjectDetection ('chair', 'sports ball', 'dog', 'car', 'tv', 'horse', 'bicycle', 'skateboard', 'tennis racket', 'surfboard', 'bird')
